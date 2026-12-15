@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="コクタン">
+<meta name="theme-color" content="#222222"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="コクタン">
 <title>コクタン</title>
 <style>
 :root{--bg:#ffffff;--fg:#222222;--mu:#6b6258;--card:#ffffff;--ln:#ddd4c5;--ac:#f9d858;--acf:#222222;--at:#7a5f00;--ok:#1f7a4d;--tri:#a07a00;--ng:#d9453a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -38,7 +38,9 @@ textarea{width:100%;min-height:200px;box-sizing:border-box;padding:12px;border:1
 .ety{margin-top:12px;padding-top:10px;border-top:1px dashed var(--ln);text-align:left;font-size:14px;color:var(--mu)}.ety b{color:var(--fg)}.er{margin:6px 0;padding:6px 10px;border-radius:6px;line-height:1.6}.er .el{display:block;font-weight:700;font-size:12px;margin-bottom:2px}.er.eb{padding:2px 0}
 .ipr{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 6px}.ipa{font-size:17px;color:var(--mu);font-family:'Segoe UI','Noto Sans',sans-serif}.spk{border:1px solid var(--ln);background:var(--card);border-radius:999px;padding:3px 10px;font-size:15px;line-height:1.3;cursor:pointer}.wl{display:flex;align-items:center;gap:8px;padding:9px 6px;border-bottom:1px solid var(--ln)}.wl .no{width:38px;font-size:11px;color:var(--mu)}.wl .we{flex:1;min-width:0}.wl .we b{font-size:16px}.wl .we small{display:block;font-size:12px;color:var(--mu)}
 .cf{text-align:left;margin:10px 0;padding:10px 12px;border-left:4px solid var(--ng);background:#fff4f2;border-radius:8px;font-size:14px;line-height:1.7}.cf .me{background:var(--ac);border-radius:6px;padding:0 6px}.cf .tp{margin-top:6px}.cf .bk{font-size:11px;border:1px solid var(--ln);border-radius:6px;padding:0 5px;color:var(--mu)}
-</style></head><body><div id="app"></div>
+.hd{background:#222222;color:#fff;padding:14px 16px 12px}.hd .in{max-width:480px;margin:0 auto}.hbr{display:flex;align-items:center;gap:12px}.hbr img{width:46px;height:46px;border-radius:12px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.12)}.hbr h1{font-weight:900;font-size:30px;line-height:1.05;margin:0;color:var(--ac)}.hbr small{display:block;font-size:13px;color:#ddd4c5;font-weight:700}.hds{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin:12px 0;color:#ddd4c5;min-height:24px}.hds b{color:var(--ac);font-size:20px;margin-right:2px}.hdn{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.hdn button{border:0;border-radius:10px;background:#333333;color:#ddd4c5;font-weight:700;font-size:14px;padding:11px 0}.hdn button.on{background:var(--ac);color:#222222}#app>h1{display:none}
+</style></head><body><header class="hd"><div class="in"><div class="hbr"><img src="icon-192.png" alt="" width="46" height="46"><div><h1>コクタン</h1><small>共通テスト英単語・語源とイメージで覚える</small></div></div><div class="hds" id="hds"></div><nav class="hdn" id="hdnav"></nav></div></header>
+<div id="app"></div>
 <script>
 const K='tango3_v1',B=100,SYM={o:'◯',t:'△',x:'✕'};
 let S={words:[],prog:{}},cb=0,tm=null,t0=0;
@@ -728,8 +730,10 @@ function resetAsk(){
  go.onclick=()=>{if(!ck.checked)return;S.prog={};save();home()};
  document.getElementById('rno').onclick=home}
 
-function tabBar(a){const N=['5周学習','ランダム','例文練習','苦手','復習','記録','接辞','単語一覧','前置詞別','ランダム','例文練習','一覧','紛らわしい語'],G=[['学習',[0,1,2]],['復習',[4,3]],['熟語',[8,11,9,10]],['辞典',[7,6,12]],['記録',[5]]],g=G.findIndex(x=>x[1].includes(a)),sub=G[g][1];return `<div class="tabs">${G.map((x,k)=>`<button data-t="${x[1][0]}" class="${k==g?'on':''}">${x[0]}</button>`).join('')}</div>${sub.length>1?`<div class="subtabs">${sub.map(t=>`<button data-t="${t}" class="${t==a?'on':''}">${N[t]}</button>`).join('')}</div>`:''}`}
-function bindTabs(){app.querySelectorAll('.tabs button,.subtabs button').forEach(el=>el.onclick=()=>{const t=+el.dataset.t;t==0?home():t==2?exCfg():t==3?weak():t==4?review():t==5?stats():t==6?afxList():t==7?wordList():t==8?idm():t==12?confList():t==11?idList():t==9?idCfg('q'):t==10?idCfg('x'):rndCfg()})}
+function hdUp(nav){const L=S.log||{},tot=e=>e?(e.o||0)+(e.t||0)+(e.x||0):0;let st=0;for(let i=tot(L[ymd()])?0:1;i<400&&tot(L[ymd(Date.now()-i*864e5)]);i++)st++;let dn=0;try{dn=dueList().length}catch(e){}
+ const a=document.getElementById('hdnav'),b=document.getElementById('hds');if(a)a.innerHTML=nav;if(b)b.innerHTML=`<span><b>${st}</b>日連続</span><span>今日 <b>${tot(L[ymd()])}</b>語</span><span>復習 <b>${dn}</b>語</span>`}
+function tabBar(a){const N=['5周学習','ランダム','例文練習','苦手','復習','記録','接辞','単語一覧','前置詞別','ランダム','例文練習','一覧','紛らわしい語'],G=[['学習',[0,1,2]],['復習',[4,3]],['熟語',[8,11,9,10]],['辞典',[7,6,12]],['記録',[5]]],g=G.findIndex(x=>x[1].includes(a)),sub=G[g][1];hdUp(G.map((x,k)=>`<button data-t="${x[1][0]}" class="${k==g?'on':''}">${x[0]}</button>`).join(''));return `${sub.length>1?`<div class="subtabs">${sub.map(t=>`<button data-t="${t}" class="${t==a?'on':''}">${N[t]}</button>`).join('')}</div>`:''}`}
+function bindTabs(){document.querySelectorAll('#hdnav button,#app .subtabs button').forEach(el=>el.onclick=()=>{const t=+el.dataset.t;t==0?home():t==2?exCfg():t==3?weak():t==4?review():t==5?stats():t==6?afxList():t==7?wordList():t==8?idm():t==12?confList():t==11?idList():t==9?idCfg('q'):t==10?idCfg('x'):rndCfg()})}
 function rndCfg(cap,tab){cap=cap||1900;tab=tab||1;window.RC=cap;window.RT=tab;
  const nums=S.words.map((w,i)=>w.n||i+1),hi=Math.min(cap,Math.max(...nums));
  app.innerHTML=`<h1>コクタン</h1>${tabBar(tab)}<p class="mu">下の欄で出題範囲を自由に選べます（例：1〜40、400〜500）。5周の進捗には影響しません。</p><div class="rg">出題範囲：No.<input id="ra" type="number" value="1"> 〜 <input id="rb" type="number" value="${hi}"></div><div class="rg">問題数：<input id="rc" type="number" value="50"> 問</div><p class="mu" id="rm"></p><button class="btn" id="rgo">始める</button><button class="btn sec" id="rh">ホームへ</button>`;
@@ -869,7 +873,7 @@ home();
  const f=await fromHash();
  if(f==='err'){acct('確認リンクが無効か、期限切れです。もう一度「新規登録」するか、「確認メールを再送」を押してください。');return}
  if(f===true){await afterLogin();return}
- if(A){const t=await pull();const u=await unlock();if(u==='loaded'){await push();home();return}if(!t)return;const on=app.querySelector('.tabs .on');if((on&&on.dataset.t==='0')||app.querySelector('#ta'))home()}
+ if(A){const t=await pull();const u=await unlock();if(u==='loaded'){await push();home();return}if(!t)return;const on=document.querySelector('#hdnav .on');if((on&&on.dataset.t==='0')||app.querySelector('#ta'))home()}
 })();
 </script><script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 </body></html>
